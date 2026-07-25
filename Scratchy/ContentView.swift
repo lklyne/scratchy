@@ -9,20 +9,22 @@ struct ContentView: View {
     @Environment(\.accessibilityReduceTransparency) private var flatten
 
     var body: some View {
+        // ponytail: archive lives below the pad, so the natural scroll top IS the pad.
+        // Putting it above needs the scroll pinned past it, and neither scrollTo nor
+        // scrollPosition lands correctly once the keyboard resizes the viewport.
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
-                archive
                 TextEditor(text: $attr)
                     .scrollDisabled(true)
                     .scrollContentBackground(.hidden)
                     .focused($focused)
-                    // ponytail: editor claims a screen's worth so the archive sits
-                    // offscreen above. Swap for a measured height if it feels short.
+                    // ponytail: editor claims a screen's worth so the archive starts
+                    // offscreen below. Swap for a measured height if it feels short.
                     .containerRelativeFrame(.vertical)
+                archive
             }
             .padding(.horizontal)
         }
-        .defaultScrollAnchor(.bottom)
         .font(.system(.body, design: .monospaced))
         .overlay(alignment: .topLeading) { placeholder }
         .onAppear {
@@ -60,11 +62,11 @@ struct ContentView: View {
     @ViewBuilder private var archive: some View {
         if !store.doc.archive.isEmpty {
             VStack(alignment: .leading, spacing: 4) {
+                Divider().padding(.bottom, 8)
                 ForEach(store.doc.archive.indices, id: \.self) { i in
                     Text(store.doc.archive[i].text)
                         .foregroundStyle(.secondary)
                 }
-                Divider().padding(.top, 8)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
