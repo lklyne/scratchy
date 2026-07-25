@@ -1,0 +1,52 @@
+name: Scratchy
+options:
+  bundleIdPrefix: com.lklyne
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+
+# DEVELOPMENT_TEAM lives here, gitignored. Copy Local.xcconfig.example to start.
+configFiles:
+  Debug: Local.xcconfig
+  Release: Local.xcconfig
+
+settings:
+  base:
+    MARKETING_VERSION: "0.1"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "6.0"
+
+targets:
+  Scratchy:
+    type: application
+    platform: iOS
+    sources: [Scratchy, Shared]
+    dependencies:
+      - target: ScratchyWidget
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lklyne.scratchy
+        CODE_SIGN_ENTITLEMENTS: Scratchy/Scratchy.entitlements
+    info:
+      path: Scratchy/Info.plist
+      properties:
+        CFBundleDisplayName: Scratchy
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        CFBundleURLTypes:
+          - CFBundleURLSchemes: [scratchy]
+
+  ScratchyWidget:
+    type: app-extension
+    platform: iOS
+    sources: [ScratchyWidget, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.lklyne.scratchy.widget
+        CODE_SIGN_ENTITLEMENTS: ScratchyWidget/ScratchyWidget.entitlements
+    info:
+      path: ScratchyWidget/Info.plist
+      properties:
+        CFBundleDisplayName: Scratchy
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
