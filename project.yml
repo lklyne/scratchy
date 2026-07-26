@@ -3,6 +3,7 @@ options:
   bundleIdPrefix: com.lklyne
   deploymentTarget:
     iOS: "26.0"
+    macOS: "26.0"
   createIntermediateGroups: true
 
 # DEVELOPMENT_TEAM lives here, gitignored. Copy Local.xcconfig.example to start.
@@ -39,6 +40,40 @@ targets:
           - UIInterfaceOrientationLandscapeRight
         CFBundleURLTypes:
           - CFBundleURLSchemes: [scratchy]
+
+  ScratchyMac:
+    type: application
+    platform: macOS
+    sources: [Scratchy, Shared]
+    dependencies:
+      - target: ScratchyWidgetMac
+    settings:
+      base:
+        PRODUCT_NAME: Scratchy
+        PRODUCT_BUNDLE_IDENTIFIER: com.lklyne.scratchy
+        CODE_SIGN_ENTITLEMENTS: Scratchy/ScratchyMac.entitlements
+    info:
+      path: Scratchy/InfoMac.plist
+      properties:
+        CFBundleDisplayName: Scratchy
+        CFBundleURLTypes:
+          - CFBundleURLSchemes: [scratchy]
+
+  ScratchyWidgetMac:
+    type: app-extension
+    platform: macOS
+    sources: [ScratchyWidget, Shared]
+    settings:
+      base:
+        PRODUCT_NAME: ScratchyWidget
+        PRODUCT_BUNDLE_IDENTIFIER: com.lklyne.scratchy.widget
+        CODE_SIGN_ENTITLEMENTS: ScratchyWidget/ScratchyWidgetMac.entitlements
+    info:
+      path: ScratchyWidget/InfoMac.plist
+      properties:
+        CFBundleDisplayName: Scratchy
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
 
   ScratchyWidget:
     type: app-extension
